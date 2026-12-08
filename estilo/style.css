@@ -153,3 +153,9 @@ div.texto:hover {
 .destaque {
     color: var(--destaque);
 }
+
+#empreender {
+    line-height: 35px;
+    padding: 35px;
+
+}
