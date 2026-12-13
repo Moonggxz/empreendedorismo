@@ -118,7 +118,7 @@ main h2 {
 
 div.texto {
     margin: 10px;
-    padding: 15px;
+    padding: 10px;
     border: 2px solid black;
     border-left: 3px solid var(--destaque-inverso);
     border-radius: 8px;
@@ -128,9 +128,14 @@ div.texto {
 
 }
 
+
 div.texto:hover {
     cursor: pointer;
     border-left: 10px solid var(--destaque);
+}
+
+div.texto > h2 {
+    padding-bottom: 30px;
 }
 
 .temas {
@@ -158,4 +163,28 @@ div.texto:hover {
     line-height: 35px;
     padding: 35px;
 
+}
+
+#projeto {
+    line-height: 35px;
+    padding: 35px;
+}
+
+#projeto > a {
+    margin-top: 20px;
+    color: var(--destaque);
+    display: flex;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    background-color: var(--fundo-inverso);
+    justify-content: center;
+    font-size: 1.5em;
+    transition: 0.75s;
+    opacity: 0.8;
+}
+
+#projeto > a:hover {
+    opacity: 1;
 }
