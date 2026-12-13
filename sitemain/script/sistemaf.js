@@ -23,8 +23,10 @@ const agendar = function() {
             horas.push(time.value)
         } 
         else {
-            pedidos.pop(pedido)
            alert('Hora repetida!')
+           if (pedido.indexOf(pedido) === -1) {
+            pedidos.pop(pedido)
+           }
         }
 
         console.log(`${pedidos} ${horas}`)
