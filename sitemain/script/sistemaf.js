@@ -2,40 +2,32 @@ const pedidos = []
 const horas = []
 let pedidoa = document.querySelector('#pedidosa')
 
-
 const agendar = function() {
     let time = document.querySelector('#time')
-    let pedido = document.getElementById('pedido').value.trim().toLowerCase()
-    
-    if (time.length === 0 || pedido.length === 0 || time.value < 0 || time.value > 24 || time.value % 1 != 0) {
-        alert('Preencha os campos primeiro!\nHora invalida')
-    }
+
+    let valorPedido = document.getElementById('pedido').value.trim().toLowerCase()
+    let valorHora = time.value
+
+    if (valorHora.length === 0 || valorPedido.length === 0 || valorHora < 0 || valorHora > 24 || valorHora % 1 != 0) {
+        alert('Preencha os campos primeiro!\nHora inválida')
+    } 
     else {
-        if (pedidos.indexOf(pedido) === -1){
-            pedidos.push(pedido)
-
-        } 
-        else {
+        if (pedidos.indexOf(valorPedido) !== -1) {
             alert('Pedido repetido!')
-        }
-
-        if (horas.indexOf(time.value) === -1){
-            horas.push(time.value)
+        } 
+        else if (horas.indexOf(valorHora) !== -1) {
+            alert('Hora repetida!')
         } 
         else {
-           alert('Hora repetida!')
-           if (pedido.indexOf(pedido) === -1) {
-            pedidos.pop(pedido)
-           }
+            pedidos.push(valorPedido)
+            horas.push(valorHora)
+
+            console.log(`${pedidos} ${horas}`)
+            
+            pedidoa.innerHTML = ''
+            for (let n in pedidos) {
+                pedidoa.innerHTML += `${pedidos[n].charAt(0).toUpperCase() + pedidos[n].slice(1)} : ${horas[n]} Horas <br>`
+            }
         }
-
-        console.log(`${pedidos} ${horas}`)
     }
-
-    pedidoa.innerHTML = ''
-
-    for (n in pedidos) {
-        pedidoa.innerHTML += `${pedidos[n].charAt(0).toUpperCase() + pedidos[n].slice(1)} : ${horas[n]} Horas <br>`
-    }
-
 }
