@@ -23,6 +23,9 @@ const agendar = function() {
         else if (horas.indexOf(valorHora) !== -1) {
             alert('Hora repetida!')
         }
+        else if (valorPedido.length > 12) {
+            alert('Pedido muito longo:/')
+        }
         else {
             pedidos.push(valorPedido)
             horas.push(valorHora)
