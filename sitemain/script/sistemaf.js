@@ -8,7 +8,12 @@ const agendar = function() {
     let valorPedido = document.getElementById('pedido').value.trim().toLowerCase()
     let valorHora = time.value
 
-    if (valorHora.length === 0 || valorPedido.length === 0 || valorHora < 0 || valorHora > 24 || valorHora % 1 != 0) {
+    if (valorHora.length == 1) {
+        valorHora = '0' + valorHora
+    }
+
+
+    if (valorHora.length === 0 || valorPedido.length === 0 || valorHora < 0 || valorHora > 24 || valorHora % 1 != 0 || valorHora.length > 2) {
         alert('Preencha os campos primeiro!\nHora inválida')
     } 
     else {
@@ -17,7 +22,7 @@ const agendar = function() {
         } 
         else if (horas.indexOf(valorHora) !== -1) {
             alert('Hora repetida!')
-        } 
+        }
         else {
             pedidos.push(valorPedido)
             horas.push(valorHora)
