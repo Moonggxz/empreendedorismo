@@ -13,7 +13,7 @@ const agendar = function() {
     }
 
 
-    if (valorHora.length === 0 || valorPedido.length === 0 || valorHora < 0 || valorHora > 24 || valorHora % 1 != 0 || valorHora.length > 2) {
+    if (valorHora.length === 0 || valorPedido.length === 0 || valorHora < 0 || valorHora > 24 || valorHora % 1 !== 0 || valorHora.length > 2) {
         alert('Preencha os campos primeiro!\nHora inválida')
     } 
     else {
